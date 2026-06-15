@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Krushi Uttapana Bazar Samiti | Stock Broker ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s:#E8721C;--sd:#C45E0F;--sl:#FCE4CE;
+  --g:#15803D;--gl:#22A559;--gp:#E7F6ED;
+  --gold:#B8860B;--goldl:#FBF0D9;
+  --cr:#F7F8FA;--crd:#E6E9EE;
+  --ink:#101828;--mid:#344054;--muted:#667085;
+  --red:#DC2626;--redp:#FEE4E2;--blue:#2563EB;--bluep:#EFF4FF;--purple:#7C3AED;--purplep:#F4F0FE;
+  --sh:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  --shm:0 4px 24px rgba(16,24,40,.10);
+  --shl:0 12px 40px rgba(16,24,40,.16);
+  --r:14px;--rs:9px;--rxs:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cr);color:var(--ink);min-height:100vh;font-size:14px;-webkit-font-smoothing:antialiased;}
+
+/* ===== HEADER / SIDEBAR LAYOUT ===== */
+.app{display:flex;min-height:100vh;}
+aside{width:248px;background:linear-gradient(165deg,#0B2A12 0%,#11401C 55%,#0A2410 100%);position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:300;box-shadow:4px 0 24px rgba(0,0,0,.18);transition:transform .25s ease;}
+.brand{padding:22px 20px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 32% 30%,#FCE9A8,var(--gold));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 12px rgba(184,134,11,.45);flex-shrink:0;}
+.brand-text h1{font-family:'Playfair Display',serif;font-size:15.5px;color:#FBE9B0;font-weight:700;line-height:1.25;letter-spacing:.2px;}
+.brand-text p{font-size:9.5px;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:1.4px;text-transform:uppercase;}
+nav{flex:1;padding:14px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
+nav::-webkit-scrollbar{width:4px;}nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px;}
+.navlbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.32);padding:14px 12px 6px;}
+.nb{background:none;border:none;color:rgba(255,255,255,.62);padding:10px 12px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;display:flex;align-items:center;gap:11px;text-align:left;border-radius:10px;transition:all .15s;width:100%;}
+.nb:hover{color:#fff;background:rgba(255,255,255,.06);}
+.nb.on{color:#fff;background:linear-gradient(135deg,var(--s),var(--sd));box-shadow:0 2px 10px rgba(232,114,28,.35);font-weight:600;}
+.ni{font-size:16px;width:20px;text-align:center;}
+.sidebar-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:rgba(255,255,255,.35);line-height:1.6;}
+.sidebar-foot b{color:rgba(255,255,255,.55);}
+
+/* MOBILE TOPBAR */
+.topbar{display:none;background:linear-gradient(135deg,#0B2A12,#11401C);padding:12px 16px;align-items:center;gap:12px;position:sticky;top:0;z-index:250;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.topbar h1{font-family:'Playfair Display',serif;color:#FBE9B0;font-size:15px;font-weight:700;}
+.hamburger{background:rgba(255,255,255,.08);border:none;color:#fff;width:36px;height:36px;border-radius:8px;font-size:18px;cursor:pointer;}
+
+/* MAIN */
+.main{margin-left:248px;flex:1;min-width:0;}
+main{padding:24px 28px 60px;max-width:1480px;}
+.sec{display:none;}.sec.on{display:block;animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER */
+.phdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+.ptitle{display:flex;align-items:center;gap:14px;}
+.pico{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.pi-g{background:var(--gp);}.pi-s{background:var(--sl);}.pi-gold{background:var(--goldl);}.pi-b{background:var(--bluep);}.pi-p{background:var(--purplep);}.pi-r{background:var(--redp);}
+.ptitle h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:-.2px;}
+.ptitle p{font-size:12.5px;color:var(--muted);margin-top:3px;}
+
+/* BUTTONS */
+.btn{padding:10px 20px;border:none;border-radius:var(--rs);cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:all .15s;letter-spacing:.1px;white-space:nowrap;}
+.btn-p{background:linear-gradient(135deg,var(--s),var(--sd));color:#fff;box-shadow:0 2px 8px rgba(232,114,28,.3);}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,114,28,.42);}
+.btn-g{background:linear-gradient(135deg,var(--gl),var(--g));color:#fff;box-shadow:0 2px 8px rgba(21,128,61,.28);}
+.btn-g:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(21,128,61,.4);}
+.btn-o{background:#fff;color:var(--mid);border:1.5px solid var(--crd);}
+.btn-o:hover{border-color:var(--s);color:var(--s);background:#FFFBF7;}
+.btn-d{background:var(--redp);color:var(--red);}
+.btn-d:hover{background:var(--red);color:#fff;}
+.btn-sm{padding:6px 13px;font-size:11.5px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px;}
+.scard{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1px solid var(--crd);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.scard:hover{transform:translateY(-2px);box-shadow:var(--shm);}
+.scard::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--s);}
+.scard.g::before{background:var(--g);}.scard.gold::before{background:var(--gold);}.scard.b::before{background:var(--blue);}.scard.p::before{background:var(--purple);}.scard.r::before{background:var(--red);}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.sci{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sci.bg-g{background:var(--gp);}.sci.bg-s{background:var(--sl);}.sci.bg-gold{background:var(--goldl);}.sci.bg-b{background:var(--bluep);}.sci.bg-p{background:var(--purplep);}.sci.bg-r{background:var(--redp);}
+.sv{font-size:26px;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.5px;}
+.sl{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:500;}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--crd);overflow:hidden;}
+.ch{padding:16px 22px;border-bottom:1px solid var(--crd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.ct{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:#fff;padding:5px;border-radius:12px;margin-bottom:20px;border:1px solid var(--crd);box-shadow:var(--sh);width:fit-content;}
+.tb{padding:9px 18px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);transition:all .15s;white-space:nowrap;}
+.tb.on{background:linear-gradient(135deg,var(--s),var(--sd));color:#fff;box-shadow:0 2px 8px rgba(232,114,28,.3);}
+
+/* FORM */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:22px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg.fw{grid-column:1/-1;}
+label{font-size:11px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:4px;}
+label .req{color:var(--s);}
+input,select,textarea{padding:10px 13px;border:1.5px solid var(--crd);border-radius:var(--rs);font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);background:#fff;transition:border .15s,box-shadow .15s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--s);box-shadow:0 0 0 3px rgba(232,114,28,.1);}
+input.ok{border-color:var(--gl);background:#FAFFFB;}
+input.err{border-color:var(--red);background:#FFF8F8;}
+.vhint{font-size:11px;margin-top:1px;display:flex;align-items:center;gap:4px;}
+.vhint.ok{color:var(--gl);}.vhint.err{color:var(--red);font-weight:600;}
+textarea{resize:vertical;min-height:68px;font-family:'Inter',sans-serif;}
+.sdiv{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:4px 0 -2px;}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:1px;background:var(--crd);}
+.sdiv span{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--s);white-space:nowrap;}
+.fa{padding:16px 22px;border-top:1px solid var(--crd);display:flex;gap:10px;justify-content:flex-end;background:var(--cr);}
+.calc-box{background:linear-gradient(135deg,var(--gp),#fff);border:1.5px solid #BBE8CC;border-radius:var(--rs);padding:10px 13px;font-weight:800;color:var(--g);font-size:16px;}
+.calc-box.warn{background:linear-gradient(135deg,var(--sl),#fff);border-color:#F5C99A;color:var(--sd);}
+.helptext{font-size:11px;color:var(--muted);margin-top:1px;}
+
+/* TABLE */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead tr{background:var(--cr);}
+th{color:var(--muted);padding:11px 16px;text-align:left;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap;border-bottom:1.5px solid var(--crd);}
+td{padding:12px 16px;border-bottom:1px solid var(--crd);color:var(--mid);vertical-align:middle;}
+tbody tr{transition:background .1s;}
+tbody tr:hover td{background:#FAFBFC;}
+tr:last-child td{border-bottom:none;}
+.tda{display:flex;gap:6px;}
+.amt{font-weight:700;color:var(--g);}
+.amtr{font-weight:700;color:var(--red);}
+.amtb{font-weight:700;color:var(--blue);}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.3px;}
+.bg-g{background:var(--gp);color:var(--g);}.bg-s{background:var(--sl);color:var(--sd);}.bg-gold{background:var(--goldl);color:#8A6500;}.bg-gr{background:#F0F1F3;color:#475467;}.bg-b{background:var(--bluep);color:var(--blue);}.bg-r{background:var(--redp);color:var(--red);}.bg-p{background:var(--purplep);color:var(--purple);}
+
+/* ALERTS */
+.alert{padding:13px 16px;border-radius:var(--rs);font-size:13px;display:flex;align-items:center;gap:9px;margin-bottom:14px;animation:ain .25s;font-weight:500;}
+.a-ok{background:var(--gp);color:#0F5132;border:1px solid #B6E5C8;}
+.a-err{background:var(--redp);color:#7F1D1D;border:1px solid #FECACA;}
+.a-info{background:var(--bluep);color:#1E3A8A;border:1px solid #BFDBFE;}
+@keyframes ain{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* SEARCH */
+.sr{display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid var(--crd);border-radius:11px;padding:10px 15px;margin-bottom:16px;box-shadow:var(--sh);}
+.sr input{border:none;padding:0;flex:1;outline:none;box-shadow:none;font-size:13.5px;}
+.sr input:focus{box-shadow:none;border:none;}
+.sr-icon{font-size:15px;color:var(--muted);}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;z-index:400;padding:16px;backdrop-filter:blur(4px);}
+.ov.on{display:flex;}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-shadow:var(--shl);animation:min .2s ease;}
+.modal.wide{max-width:760px;}
+@keyframes min{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mh{padding:20px 24px;border-bottom:1px solid var(--crd);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to right,#fff,var(--cr));position:sticky;top:0;z-index:5;}
+.mt{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+.mc{background:#F2F4F7;border:none;font-size:18px;cursor:pointer;color:var(--muted);line-height:1;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.mc:hover{background:var(--redp);color:var(--red);}
+
+/* VEHICLE LOOKUP */
+.vlook{background:var(--gp);border:1.5px dashed var(--gl);border-radius:var(--rs);padding:16px;margin:0 22px 4px;}
+.vlook h4{font-size:12px;font-weight:700;color:var(--g);margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+.vlr{display:flex;gap:9px;}
+.vlr input{flex:1;}
+#lookRes{margin-top:9px;font-size:12px;}
+.lfound{color:#0F5132;background:#fff;border:1px solid #B6E5C8;padding:10px 12px;border-radius:8px;}
+.lmiss{color:var(--sd);background:#fff;border:1px solid #F5C99A;padding:10px 12px;border-radius:8px;}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;}
+.eico{font-size:50px;opacity:.4;margin-bottom:14px;}
+.empty h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--mid);margin-bottom:6px;}
+.empty p{font-size:13px;color:var(--muted);}
+
+/* LOADING */
+.lc{text-align:center;padding:36px;color:var(--muted);}
+.spin{display:inline-block;width:20px;height:20px;border:2.5px solid var(--crd);border-top-color:var(--s);border-radius:50%;animation:sp .6s linear infinite;vertical-align:middle;margin-right:8px;}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* STOCK CARDS */
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.stk-card{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1px solid var(--crd);border-top:3px solid var(--g);transition:transform .15s;}
+.stk-card:hover{transform:translateY(-2px);box-shadow:var(--shm);}
+.stk-card.low{border-top-color:var(--sd);}
+.stk-card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.stk-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--crd);}
+.stk-row:last-child{border-bottom:none;}
+.stk-key{color:var(--muted);}.stk-val{font-weight:700;color:var(--ink);}
+.stk-val.pos{color:var(--g);}.stk-val.neg{color:var(--red);}
+.stk-pill{font-size:10px;padding:2px 8px;border-radius:5px;font-weight:700;}
+
+/* SECTION HEADING */
+.section-heading{font-family:'Playfair Display',serif;font-size:18px;margin:24px 0 14px;color:var(--ink);font-weight:700;}
+
+/* ===== ADDRESS CASCADING DROPDOWNS ===== */
+.addr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;grid-column:1/-1;}
+.addr-fg{position:relative;}
+.addr-combo{position:relative;}
+.addr-search{width:100%;cursor:pointer;}
+.addr-search:disabled{background:#F2F4F7;color:var(--muted);cursor:not-allowed;border-color:var(--crd);}
+.addr-search.filled{border-color:var(--gl);background:#FAFFFB;}
+.addr-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid var(--crd);border-radius:var(--rs);box-shadow:var(--shm);max-height:230px;overflow-y:auto;z-index:50;display:none;}
+.addr-dropdown.open{display:block;animation:ain .15s;}
+.addr-opt{padding:9px 13px;font-size:13px;cursor:pointer;color:var(--mid);transition:background .1s;border-bottom:1px solid var(--cr);}
+.addr-opt:last-child{border-bottom:none;}
+.addr-opt:hover{background:var(--sl);color:var(--sd);}
+.addr-opt-free{color:var(--g);font-weight:600;background:var(--gp);}
+.addr-opt-free:hover{background:#DCF5E5;}
+.addr-empty{padding:12px 13px;font-size:12.5px;color:var(--muted);text-align:center;}
+.addr-summary{grid-column:1/-1;background:var(--gp);border:1.5px dashed var(--gl);border-radius:var(--rs);padding:10px 14px;font-size:12.5px;color:var(--g);font-weight:600;display:flex;align-items:center;gap:8px;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  aside{transform:translateX(-100%);}
+  aside.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .topbar{display:flex;align-items:center;}
+}
+@media(max-width:768px){
+  main{padding:16px;}
+  .fgrid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .fgrid{grid-template-columns:1fr;}
+  .sgrid{grid-template-columns:1fr 1fr;}
+  .stk-grid{grid-template-columns:1fr;}
+}
+.overlay-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:290;display:none;}
+.overlay-backdrop.on{display:block;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">🌾</div>
+    <div class="brand-text">
+      <h1>Krushi Uttapana<br>Bazar Samiti</h1>
+      <p>Stock Broker ERP</p>
+    </div>
+  </div>
+  <nav>
+    <div class="navlbl">Overview</div>
+    <button class="nb on" onclick="goto('dashboard')" data-s="dashboard"><span class="ni">📊</span>Dashboard</button>
+    <button class="nb" onclick="goto('stock')" data-s="stock"><span class="ni">📈</span>Stock Summary</button>
+
+    <div class="navlbl">Purchase Side</div>
+    <button class="nb" onclick="goto('farmers')" data-s="farmers"><span class="ni">👨‍🌾</span>Farmers</button>
+    <button class="nb" onclick="goto('purchases')" data-s="purchases"><span class="ni">🛒</span>Purchases</button>
+
+    <div class="navlbl">Sales Side</div>
+    <button class="nb" onclick="goto('companies')" data-s="companies"><span class="ni">🏢</span>Companies</button>
+    <button class="nb" onclick="goto('sales')" data-s="sales"><span class="ni">📦</span>Sales</button>
+    <button class="nb" onclick="goto('transport')" data-s="transport"><span class="ni">🚛</span>Transport</button>
+
+    <div class="navlbl">Operations</div>
+    <button class="nb" onclick="goto('labour')" data-s="labour"><span class="ni">👷</span>Labour</button>
+    <button class="nb" onclick="goto('expenses')" data-s="expenses"><span class="ni">💰</span>Expenses</button>
+  </nav>
+  <div class="sidebar-foot">
+    <b>Krushi Uttapana Bazar Samiti</b><br>
+    APMC Licensed Broker · v3.0
+  </div>
+</aside>
+<div class="overlay-backdrop" id="ovbg" onclick="toggleSidebar()"></div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <h1>🌾 Krushi Bazar Samiti</h1>
+  </div>
+  <main>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="dashboard" class="sec on">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-g">📊</div><div><h2>Dashboard</h2><p id="ddate"></p></div></div>
+      <button class="btn btn-o" onclick="loadDash()">🔄 Refresh</button>
+    </div>
+    <div class="sgrid" id="dashStats">
+      <div class="lc"><span class="spin"></span>Loading dashboard…</div>
+    </div>
+
+    <div class="section-heading">💵 Financial Overview</div>
+    <div class="sgrid" id="dashFinance"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px">
+      <div class="card"><div class="ch"><span class="ct">🛒 Recent Purchases</span></div><div id="dashP" class="lc"><span class="spin"></span>Loading…</div></div>
+      <div class="card"><div class="ch"><span class="ct">📦 Recent Sales</span></div><div id="dashS" class="lc"><span class="spin"></span>Loading…</div></div>
+    </div>
+  </div>
+
+  <!-- ===================== STOCK ===================== -->
+  <div id="stock" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-b">📈</div><div><h2>Stock Management</h2><p>Live stock — purchased vs sold vs remaining, with estimated value</p></div></div>
+      <button class="btn btn-o" onclick="loadStock()">🔄 Refresh</button>
+    </div>
+    <div id="stockContent" class="lc"><span class="spin"></span>Calculating stock…</div>
+  </div>
+
+  <!-- ===================== FARMERS ===================== -->
+  <div id="farmers" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-g">👨‍🌾</div><div><h2>Farmer Management</h2><p>Module 1 · Farmer registry with verified bank details</p></div></div>
+      <button class="btn btn-g" onclick="openFarmerModal()">➕ Add Farmer</button>
+    </div>
+    <div class="tabs">
+      <button class="tb on" id="ft1" onclick="ftab(1)">📋 All Farmers</button>
+      <button class="tb" id="ft2" onclick="ftab(2)">🛒 Purchase History</button>
+    </div>
+    <div id="fp1">
+      <div class="sr"><span class="sr-icon">🔍</span><input type="text" placeholder="Search farmer by name…" oninput="searchFarmers(this.value)"></div>
+      <div id="aF"></div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Code</th><th>Full Name</th><th>Mobile</th><th>Village</th><th>Taluka</th><th>District</th><th>Bank A/C</th><th>IFSC</th><th>Bank</th><th>Actions</th></tr></thead>
+        <tbody id="tF"><tr><td colspan="10" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+      </table></div></div>
+    </div>
+    <div id="fp2" style="display:none">
+      <div class="card"><div class="ch"><span class="ct">Farmer Purchase History</span>
+        <select id="fSelP" onchange="loadFarmerPurchHist(this.value)" style="min-width:230px"><option value="">— Select Farmer —</option></select>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>Product</th><th>Variety</th><th>Qty</th><th>Unit</th><th>Rate/Unit</th><th>Total</th><th>Date</th><th>Grade</th></tr></thead>
+        <tbody id="tFP"><tr><td colspan="8" style="text-align:center;padding:30px;color:var(--muted)">Select a farmer above</td></tr></tbody>
+      </table></div></div>
+    </div>
+  </div>
+
+  <!-- ===================== PURCHASES ===================== -->
+  <div id="purchases" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-s">🛒</div><div><h2>Purchase Management</h2><p>Module 1 · Stock purchased from farmers — auto-calculated totals</p></div></div>
+      <button class="btn btn-p" onclick="openPurchModal()">➕ Add Purchase</button>
+    </div>
+    <div id="aP"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Receipt#</th><th>Farmer</th><th>Product</th><th>Variety</th><th>Qty</th><th>Unit</th><th>Rate/Unit (₹)</th><th>Total (₹)</th><th>Date</th><th>Grade</th><th>Actions</th></tr></thead>
+      <tbody id="tP"><tr><td colspan="11" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- ===================== COMPANIES ===================== -->
+  <div id="companies" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-gold">🏢</div><div><h2>Company Management</h2><p>Module 2 · Buyer company registry</p></div></div>
+      <button class="btn btn-g" onclick="openCompanyModal()">➕ Add Company</button>
+    </div>
+    <div class="sr"><span class="sr-icon">🔍</span><input type="text" placeholder="Search company…" oninput="searchCompanies(this.value)"></div>
+    <div id="aC"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Code</th><th>Company Name</th><th>Contact Person</th><th>Mobile</th><th>City</th><th>GST No.</th><th>Type</th><th>Actions</th></tr></thead>
+      <tbody id="tC"><tr><td colspan="8" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- ===================== SALES ===================== -->
+  <div id="sales" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-s">📦</div><div><h2>Sales Management</h2><p>Module 2 · Sales with stock validation, advance/pending & profit-loss</p></div></div>
+      <button class="btn btn-p" onclick="openSaleModal()">➕ Add Sale</button>
+    </div>
+    <div id="aS"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Invoice#</th><th>Company</th><th>Product</th><th>Qty</th><th>Rate/Unit</th><th>Total (₹)</th><th>Advance</th><th>Pending</th><th>P/L (₹)</th><th>Transport</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="tS"><tr><td colspan="13" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- ===================== TRANSPORT ===================== -->
+  <div id="transport" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-g">🚛</div><div><h2>Transport Management</h2><p>Module 3 · Vehicle, owner &amp; driver registry</p></div></div>
+      <button class="btn btn-g" onclick="openTransModal()">➕ Add Transport</button>
+    </div>
+    <div class="sr"><span class="sr-icon">🔍</span><input type="text" placeholder="Search by vehicle no. or owner name…" oninput="searchTransports(this.value)"></div>
+    <div id="aTR"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Transport Name</th><th>Vehicle No.</th><th>Type</th><th>Owner Name</th><th>Owner Mobile</th><th>Driver</th><th>Driver Mobile</th><th>Capacity</th><th>Actions</th></tr></thead>
+      <tbody id="tTR"><tr><td colspan="9" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- ===================== LABOUR ===================== -->
+  <div id="labour" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-p">👷</div><div><h2>Labour Management</h2><p>Daily labour wages — advance &amp; pending tracking</p></div></div>
+      <button class="btn btn-p" onclick="openLabourModal()">➕ Add Labour Entry</button>
+    </div>
+    <div id="aL"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Labour Name</th><th>Work Type</th><th>Product</th><th>Date</th><th>Workers</th><th>Rate/Worker (₹)</th><th>Total (₹)</th><th>Advance (₹)</th><th>Pending (₹)</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="tL"><tr><td colspan="11" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  <!-- ===================== EXPENSES ===================== -->
+  <div id="expenses" class="sec">
+    <div class="phdr">
+      <div class="ptitle"><div class="pico pi-r">💰</div><div><h2>Expense Management</h2><p>Labour · Administration · Sundry · Transport · Other</p></div></div>
+      <button class="btn btn-p" onclick="openExpModal()">➕ Add Expense</button>
+    </div>
+    <div class="sgrid" id="expStats"></div>
+    <div id="aE"></div>
+    <div class="card"><div class="tw"><table>
+      <thead><tr><th>Name</th><th>Type</th><th>Amount (₹)</th><th>Date</th><th>Description</th><th>Paid To</th><th>Mode</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="tE"><tr><td colspan="9" class="lc"><span class="spin"></span>Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+
+  </main>
+</div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- FARMER -->
+<div class="ov" id="mF"><div class="modal">
+  <div class="mh"><span class="mt" id="mFT">➕ Add New Farmer</span><button class="mc" onclick="cm('mF')">✕</button></div>
+  <div class="fgrid">
+    <div class="sdiv"><span>Personal Information</span></div>
+    <div class="fg fw"><label>Full Name <span class="req">*</span></label><input id="fFN" placeholder="Farmer's full name"></div>
+    <div class="fg"><label>Mobile Number <span class="req">*</span></label><input id="fMB" type="tel" placeholder="10-digit mobile" maxlength="10" oninput="valMob(this,'fMBH')"><div class="vhint" id="fMBH"></div></div>
+    <div class="fg"><label>Alternate Mobile</label><input id="fAM" type="tel" placeholder="Alternate" maxlength="10" oninput="valMob(this,'fAMH',true)"><div class="vhint" id="fAMH"></div></div>
+    <div class="fg"><label>Aadhar Number</label><input id="fAD" placeholder="12-digit Aadhar" maxlength="12" oninput="valAadhar(this,'fADH')"><div class="vhint" id="fADH"></div></div>
+    <div class="sdiv"><span>Address — Select from List (State → District → Taluka → Village)</span></div>
+    <div class="addr-grid" id="fAddrWidget"></div>
+    <div class="fg"><label>Pincode</label><input id="fPC" placeholder="6-digit pincode" maxlength="6" oninput="valPin(this,'fPCH')"><div class="vhint" id="fPCH"></div></div>
+    <div class="sdiv"><span>Bank Details — Validated</span></div>
+    <div class="fg"><label>Bank Account Number</label><input id="fBA" placeholder="9–18 digit account number" maxlength="18" oninput="valBankAcc(this,'fBAH')"><div class="vhint" id="fBAH"></div></div>
+    <div class="fg"><label>IFSC Code</label><input id="fIF" placeholder="e.g. SBIN0001234" maxlength="11" style="text-transform:uppercase" oninput="valIFSC(this,'fIFH')"><div class="vhint" id="fIFH"></div></div>
+    <div class="fg"><label>Bank Name</label><input id="fBN" placeholder="Bank name"></div>
+    <div class="fg"><label>Branch Name</label><input id="fBR" placeholder="Branch name"></div>
+    <div class="fg fw"><label>Notes</label><textarea id="fNT" placeholder="Any additional notes…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mF')">Cancel</button><button class="btn btn-g" onclick="saveFarmer()">💾 Save Farmer</button></div>
+</div></div>
+
+<!-- PURCHASE -->
+<div class="ov" id="mP"><div class="modal wide">
+  <div class="mh"><span class="mt">🛒 Record Purchase from Farmer</span><button class="mc" onclick="cm('mP')">✕</button></div>
+  <div class="fgrid">
+    <div class="sdiv"><span>Farmer Details</span></div>
+    <div class="fg fw"><label>Select Farmer <span class="req">*</span></label><select id="pFarmer"><option value="">— Select Farmer —</option></select></div>
+    <div class="sdiv"><span>Product Information</span></div>
+    <div class="fg"><label>Product Name <span class="req">*</span></label>
+      <select id="pProd" onchange="loadVarieties('p')">
+        <option value="">— Select Product —</option>
+        <option>Wheat</option><option>Soyabin</option><option>Jawari</option>
+        <option>Bajra</option><option>Maize</option><option>Dadar</option>
+        <option>Cotton</option><option>Chana</option>
+      </select>
+    </div>
+    <div class="fg"><label>Variety</label><select id="pVar"><option value="">— Select Product First —</option></select></div>
+    <div class="fg"><label>Category</label>
+      <select id="pCat"><option value="">Select…</option><option>Grains & Cereals</option><option>Vegetables</option><option>Fruits</option><option>Pulses</option><option>Oilseeds</option><option>Cotton</option><option>Spices</option><option>Other</option></select>
+    </div>
+    <div class="fg"><label>Quality Grade</label>
+      <select id="pGr"><option value="">Select…</option><option>A+ (Premium)</option><option>A (Good)</option><option>B (Average)</option><option>C (Below Avg)</option></select>
+    </div>
+    <div class="sdiv"><span>Quantity &amp; Pricing — Total = Quantity × Rate</span></div>
+    <div class="fg"><label>Quantity <span class="req">*</span></label><input id="pQty" type="number" min="0.001" step="0.001" placeholder="Enter quantity" oninput="calcP()"><div class="vhint" id="pQtyH"></div></div>
+    <div class="fg"><label>Unit <span class="req">*</span></label>
+      <select id="pUnit" onchange="calcP()"><option value="Kg">Kg</option><option value="Quintal">Quintal</option><option value="Ton">Ton</option><option value="Piece">Piece</option><option value="Bag">Bag</option></select>
+    </div>
+    <div class="fg"><label>Rate per Unit (₹) <span class="req">*</span></label><input id="pRate" type="number" min="0.01" step="0.01" placeholder="Enter rate" oninput="calcP()"><div class="vhint" id="pRateH"></div></div>
+    <div class="fg"><label>Total Amount (₹) — Auto</label><div class="calc-box" id="pTotalBox">₹ 0.00</div><div class="helptext" id="pFormula"></div></div>
+    <div class="fg"><label>No. of Bags</label><input id="pBags" type="number" min="0" placeholder="Bags count"></div>
+    <div class="fg"><label>Vehicle (Delivery)</label><input id="pVeh" placeholder="Vehicle used"></div>
+    <div class="fg"><label>Purchase Date</label><input id="pDate" type="date"></div>
+    <div class="fg"><label>Receipt Number</label><input id="pRec" placeholder="Receipt / Token no."></div>
+    <div class="fg fw"><label>Notes</label><textarea id="pNT" placeholder="Remarks…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mP')">Cancel</button><button class="btn btn-p" onclick="savePurch()">💾 Save Purchase</button></div>
+</div></div>
+
+<!-- COMPANY -->
+<div class="ov" id="mC"><div class="modal wide">
+  <div class="mh"><span class="mt" id="mCT">🏢 Add New Company</span><button class="mc" onclick="cm('mC')">✕</button></div>
+  <div class="fgrid">
+    <div class="sdiv"><span>Company Information</span></div>
+    <div class="fg fw"><label>Company Name <span class="req">*</span></label><input id="cN" placeholder="Full legal company name"></div>
+    <div class="fg"><label>Company Type</label><select id="cT"><option value="">Select…</option><option>Private Limited</option><option>Public Limited</option><option>Partnership</option><option>Proprietorship</option><option>LLP</option><option>Cooperative</option></select></div>
+    <div class="fg"><label>Contact Person</label><input id="cCP" placeholder="Contact person name"></div>
+    <div class="fg"><label>Mobile</label><input id="cM" type="tel" placeholder="Primary contact" maxlength="10" oninput="valMob(this,'cMH',true)"><div class="vhint" id="cMH"></div></div>
+    <div class="fg"><label>Alternate Mobile</label><input id="cAM" type="tel" placeholder="Alternate" maxlength="10" oninput="valMob(this,'cAMH',true)"><div class="vhint" id="cAMH"></div></div>
+    <div class="fg"><label>Email</label><input id="cE" type="email" placeholder="company@email.com" oninput="valEmail(this,'cEH')"><div class="vhint" id="cEH"></div></div>
+    <div class="sdiv"><span>Address — State &amp; District from List</span></div>
+    <div class="fg fw"><label>Street Address</label><input id="cA" placeholder="Street / Area / Building"></div>
+    <div class="fg"><label>City / Town</label><input id="cCT" placeholder="City or town name"></div>
+    <div class="addr-grid" id="cAddrWidget"></div>
+    <div class="fg"><label>Pincode</label><input id="cP" placeholder="Pincode" maxlength="6" oninput="valPin(this,'cPH')"><div class="vhint" id="cPH"></div></div>
+    <div class="sdiv"><span>Legal Details — Validated</span></div>
+    <div class="fg"><label>GST Number</label><input id="cG" placeholder="27XXXXX…" maxlength="15" style="text-transform:uppercase" oninput="valGST(this,'cGH')"><div class="vhint" id="cGH"></div></div>
+    <div class="fg"><label>PAN Number</label><input id="cPN" placeholder="XXXXX0000X" maxlength="10" style="text-transform:uppercase" oninput="valPAN(this,'cPNH')"><div class="vhint" id="cPNH"></div></div>
+    <div class="fg"><label>Bank Account</label><input id="cBA" placeholder="Account number" maxlength="18" oninput="valBankAcc(this,'cBAH')"><div class="vhint" id="cBAH"></div></div>
+    <div class="fg"><label>IFSC Code</label><input id="cIF" placeholder="IFSC code" maxlength="11" style="text-transform:uppercase" oninput="valIFSC(this,'cIFH')"><div class="vhint" id="cIFH"></div></div>
+    <div class="fg"><label>Bank Name</label><input id="cBN" placeholder="Bank name"></div>
+    <div class="fg fw"><label>Notes</label><textarea id="cNT" placeholder="Notes…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mC')">Cancel</button><button class="btn btn-g" onclick="saveCompany()">💾 Save Company</button></div>
+</div></div>
+
+<!-- SALE -->
+<div class="ov" id="mS"><div class="modal wide">
+  <div class="mh"><span class="mt">📦 Record Sale to Company</span><button class="mc" onclick="cm('mS')">✕</button></div>
+  <div class="fgrid">
+    <div class="sdiv"><span>Company &amp; Product</span></div>
+    <div class="fg fw"><label>Select Company <span class="req">*</span></label><select id="sComp"><option value="">— Select Company —</option></select></div>
+    <div class="fg"><label>Product Name <span class="req">*</span></label>
+      <select id="sProd" onchange="onSaleProductChange()">
+        <option value="">— Select Product —</option>
+        <option>Wheat</option><option>Soyabin</option><option>Jawari</option>
+        <option>Bajra</option><option>Maize</option><option>Dadar</option>
+        <option>Cotton</option><option>Chana</option>
+      </select>
+    </div>
+    <div class="fg"><label>Variety</label><select id="sVar"><option value="">— Select Product First —</option></select></div>
+    <div class="fg"><label>Category</label><select id="sCat"><option value="">Select…</option><option>Grains & Cereals</option><option>Vegetables</option><option>Fruits</option><option>Pulses</option><option>Oilseeds</option><option>Cotton</option><option>Spices</option><option>Other</option></select></div>
+    <div class="fg"><label>Quality Grade</label><select id="sGr"><option value="">Select…</option><option>A+ (Premium)</option><option>A (Good)</option><option>B (Average)</option><option>C (Below Avg)</option></select></div>
+    <div class="fg fw" id="stockHint" style="display:none"></div>
+    <div class="sdiv"><span>Quantity &amp; Pricing — Total = Quantity × Rate</span></div>
+    <div class="fg"><label>Quantity <span class="req">*</span></label><input id="sQty" type="number" min="0.001" step="0.001" placeholder="Enter quantity" oninput="calcS()"><div class="vhint" id="sQtyH"></div></div>
+    <div class="fg"><label>Unit <span class="req">*</span></label><select id="sUnit" onchange="calcS()"><option value="Kg">Kg</option><option value="Quintal">Quintal</option><option value="Ton">Ton</option><option value="Piece">Piece</option><option value="Bag">Bag</option></select></div>
+    <div class="fg"><label>Rate per Unit (₹) <span class="req">*</span></label><input id="sRate" type="number" min="0.01" step="0.01" placeholder="Enter rate" oninput="calcS()"><div class="vhint" id="sRateH"></div></div>
+    <div class="fg"><label>Total Amount (₹) — Auto</label><div class="calc-box" id="sTotalBox">₹ 0.00</div><div class="helptext" id="sFormula"></div></div>
+    <div class="sdiv"><span>Advance &amp; Payment</span></div>
+    <div class="fg"><label>Advance Paid (₹)</label><input id="sAdv" type="number" min="0" step="0.01" placeholder="0.00" oninput="calcS()"></div>
+    <div class="fg"><label>Pending Amount (₹) — Auto</label><div class="calc-box warn" id="sPendBox">₹ 0.00</div></div>
+    <div class="fg"><label>Payment Status</label>
+      <select id="sPay"><option value="">Select…</option><option>Pending</option><option>Advance Paid</option><option>Partial</option><option>Paid</option></select>
+    </div>
+    <div class="fg"><label>No. of Bags</label><input id="sBags" type="number" min="0" placeholder="Bags"></div>
+    <div class="fg"><label>Sale Date</label><input id="sDate" type="date"></div>
+    <div class="fg fw"><label>Notes</label><textarea id="sNT" placeholder="Remarks…"></textarea></div>
+  </div>
+  <div class="vlook">
+    <h4>🔍 Auto-Fetch Transport by Vehicle Number</h4>
+    <div class="vlr"><input id="lookV" type="text" placeholder="e.g. MH12AB1234" style="text-transform:uppercase"><button class="btn btn-g btn-sm" onclick="lookupTransport()">Search</button></div>
+    <div id="lookRes"></div>
+  </div>
+  <div class="fgrid">
+    <div class="fg fw"><label>Or Select Transport</label><select id="sTrans"><option value="">— No Transport / Select —</option></select></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mS')">Cancel</button><button class="btn btn-p" id="sSaveBtn" onclick="saveSale()">💾 Save Sale</button></div>
+</div></div>
+
+<!-- TRANSPORT -->
+<div class="ov" id="mT"><div class="modal wide">
+  <div class="mh"><span class="mt" id="mTT">🚛 Add Transport</span><button class="mc" onclick="cm('mT')">✕</button></div>
+  <div class="fgrid">
+    <div class="sdiv"><span>Vehicle &amp; Transport Name</span></div>
+    <div class="fg"><label>Transport Name</label><input id="tTN" placeholder="e.g. Shivshakti Transport"></div>
+    <div class="fg"><label>Vehicle Number <span class="req">*</span></label><input id="tVN" placeholder="MH12AB1234" style="text-transform:uppercase" maxlength="15" oninput="valVehicle(this,'tVNH')"><div class="vhint" id="tVNH"></div></div>
+    <div class="fg"><label>Vehicle Type</label><select id="tVT"><option value="">Select…</option><option>Mini Truck (1-2 Ton)</option><option>Medium Truck (5-10 Ton)</option><option>Heavy Truck (10+ Ton)</option><option>Tractor</option><option>Tempo</option><option>Other</option></select></div>
+    <div class="fg"><label>Capacity</label><input id="tCap" placeholder="e.g. 10 Ton"></div>
+    <div class="fg"><label>RC Number</label><input id="tRC" placeholder="RC number"></div>
+    <div class="fg"><label>Insurance Number</label><input id="tIN" placeholder="Insurance number"></div>
+    <div class="sdiv"><span>Owner Details</span></div>
+    <div class="fg"><label>Owner Name <span class="req">*</span></label><input id="tON" placeholder="Transport owner full name"></div>
+    <div class="fg"><label>Owner Mobile</label><input id="tOM" type="tel" placeholder="Owner mobile" maxlength="10" oninput="valMob(this,'tOMH',true)"><div class="vhint" id="tOMH"></div></div>
+    <div class="fg"><label>Alternate Mobile</label><input id="tAM" type="tel" placeholder="Alternate" maxlength="10"></div>
+    <div class="fg fw"><label>Address</label><input id="tAddr" placeholder="Owner address"></div>
+    <div class="fg"><label>City</label><input id="tCity" placeholder="City"></div>
+    <div class="fg"><label>State</label><input id="tState" value="Maharashtra"></div>
+    <div class="sdiv"><span>Driver Details</span></div>
+    <div class="fg"><label>Driver Name</label><input id="tDN" placeholder="Driver full name"></div>
+    <div class="fg"><label>Driver Mobile</label><input id="tDM" type="tel" placeholder="Driver contact" maxlength="10" oninput="valMob(this,'tDMH',true)"><div class="vhint" id="tDMH"></div></div>
+    <div class="fg"><label>Licence Number</label><input id="tDL" placeholder="DL number" style="text-transform:uppercase"></div>
+    <div class="fg fw"><label>Notes</label><textarea id="tNT" placeholder="Additional notes…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mT')">Cancel</button><button class="btn btn-g" onclick="saveTransport()">💾 Save Transport</button></div>
+</div></div>
+
+<!-- LABOUR -->
+<div class="ov" id="mL"><div class="modal">
+  <div class="mh"><span class="mt" id="mLT">👷 Add Labour Entry</span><button class="mc" onclick="cm('mL')">✕</button></div>
+  <div class="fgrid">
+    <div class="fg fw"><label>Labour Name / Group <span class="req">*</span></label><input id="lN" placeholder="Labour name or group name"></div>
+    <div class="fg"><label>Work Type</label>
+      <select id="lWT"><option value="">Select…</option><option>Loading</option><option>Unloading</option><option>Cleaning/Sorting</option><option>Weighing</option><option>Packing/Bagging</option><option>Transportation Help</option><option>General Labour</option><option>Other</option></select>
+    </div>
+    <div class="fg"><label>Product (for which work done)</label>
+      <select id="lProd"><option value="">— Select Product —</option><option>Wheat</option><option>Soyabin</option><option>Jawari</option><option>Bajra</option><option>Maize</option><option>Dadar</option><option>Cotton</option><option>Chana</option><option>General</option></select>
+    </div>
+    <div class="fg"><label>Work Date</label><input id="lDate" type="date"></div>
+    <div class="fg"><label>Number of Workers <span class="req">*</span></label><input id="lNW" type="number" min="1" step="1" placeholder="1" oninput="calcL()"><div class="vhint" id="lNWH"></div></div>
+    <div class="fg"><label>Rate per Worker (₹) <span class="req">*</span></label><input id="lRate" type="number" min="0.01" step="0.01" placeholder="0.00" oninput="calcL()"><div class="vhint" id="lRateH"></div></div>
+    <div class="fg"><label>Total Amount (₹) — Auto</label><div class="calc-box" id="lTotalBox">₹ 0.00</div><div class="helptext" id="lFormula"></div></div>
+    <div class="sdiv"><span>Payment</span></div>
+    <div class="fg"><label>Advance Paid (₹)</label><input id="lAdv" type="number" min="0" step="0.01" placeholder="0.00" oninput="calcL()"></div>
+    <div class="fg"><label>Pending Amount (₹) — Auto</label><div class="calc-box warn" id="lPendBox">₹ 0.00</div></div>
+    <div class="fg"><label>Payment Status</label>
+      <select id="lPay"><option value="">Select…</option><option>Pending</option><option>Advance Paid</option><option>Partial</option><option>Paid</option></select>
+    </div>
+    <div class="fg fw"><label>Notes</label><textarea id="lNT" placeholder="Notes…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mL')">Cancel</button><button class="btn btn-p" onclick="saveLabour()">💾 Save Labour Entry</button></div>
+</div></div>
+
+<!-- EXPENSE -->
+<div class="ov" id="mE"><div class="modal">
+  <div class="mh"><span class="mt" id="mET">💰 Add Expense</span><button class="mc" onclick="cm('mE')">✕</button></div>
+  <div class="fgrid">
+    <div class="fg fw"><label>Expense Name <span class="req">*</span></label><input id="eN" placeholder="e.g. Diesel for delivery truck"></div>
+    <div class="fg"><label>Expense Type <span class="req">*</span></label>
+      <select id="eT"><option value="">Select…</option><option>Labour Expense</option><option>Administration Expense</option><option>Sundry Expense</option><option>Transport Expense</option><option>Other Expense</option></select>
+    </div>
+    <div class="fg"><label>Amount (₹) <span class="req">*</span></label><input id="eAmt" type="number" min="0.01" step="0.01" placeholder="0.00"><div class="vhint" id="eAmtH"></div></div>
+    <div class="fg"><label>Expense Date <span class="req">*</span></label><input id="eDate" type="date"></div>
+    <div class="fg"><label>Payment Status <span class="req">*</span></label>
+      <select id="ePS"><option value="">Select…</option><option>Paid</option><option>Pending</option><option>Partial</option></select>
+    </div>
+    <div class="fg"><label>Paid To</label><input id="ePT" placeholder="Name of payee"></div>
+    <div class="fg"><label>Payment Mode</label>
+      <select id="ePM"><option value="">Select…</option><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option><option>Other</option></select>
+    </div>
+    <div class="fg"><label>Reference Number</label><input id="eRef" placeholder="Cheque/UPI/Receipt no."></div>
+    <div class="fg fw"><label>Description</label><textarea id="eD" placeholder="Detailed description…"></textarea></div>
+    <div class="fg fw"><label>Notes</label><textarea id="eNT" placeholder="Notes…"></textarea></div>
+  </div>
+  <div class="fa"><button class="btn btn-o" onclick="cm('mE')">Cancel</button><button class="btn btn-p" onclick="saveExpense()">💾 Save Expense</button></div>
+</div></div>
+
+<script src="data/locations.js"></script>
+<script src="data/address-widget.js"></script>
+<script>
+/* ========================================
+   KRUSHI BAZAR v3 — Frontend JS
+   API: http://localhost:8080/api
+======================================== */
+const API='http://localhost:8080/api';
+let eFarmer=null,eCompany=null,eTransport=null,eLabour=null,eExpense=null;
+let availableStockKg=null; // for sale stock validation
+
+const $=id=>document.getElementById(id);
+const val=id=>$(id)?$(id).value:'';
+const set=(id,v)=>{if($(id))$(id).value=v??''};
+const fmt=n=>n!=null?'₹ '+parseFloat(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const fmtD=d=>d?new Date(d).toLocaleDateString('en-IN'):'—';
+const fmtQty=n=>n!=null?parseFloat(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:3}):'—';
+
+async function api(url,opts={}){
+  const r=await fetch(API+url,{headers:{'Content-Type':'application/json'},...opts});
+  if(!r.ok){
+    let msg='HTTP '+r.status;
+    try{const j=await r.json();msg=j.error||j.message||(j.fieldErrors?Object.values(j.fieldErrors).join(', '):msg);}catch(e){}
+    throw new Error(msg);
+  }
+  return r.status===204?null:r.json();
+}
+
+function showAlert(id,msg,type='ok'){
+  const el=$(id);if(!el)return;
+  el.innerHTML=`<div class="alert a-${type}"><span>${type==='ok'?'✅':type==='err'?'❌':'ℹ️'}</span>${msg}</div>`;
+  setTimeout(()=>el.innerHTML='',5500);
+}
+
+/* ---- Sidebar toggle (mobile) ---- */
+function toggleSidebar(){
+  $('sidebar').classList.toggle('open');
+  $('ovbg').classList.toggle('on');
+}
+
+/* ---- Product Varieties ---- */
+const VARIETIES={
+  'Wheat':['Lokwan','Sharbati','MP Wheat','Durum','Bansi','HD-2967','GW-322','Other'],
+  'Soyabin':['JS-335','JS-9560','NRC-37','MACS-58','Pusa-16','Other'],
+  'Jawari':['Maldandi','Phule-Chitra','CSV-15','SPV-462','White Jawari','Yellow Jawari','Other'],
+  'Bajra':['HHB-67','Pusa-322','Nandi-35','Hybrid Bajra','Desi Bajra','Other'],
+  'Maize':['NK-6240','HQPM-1','Vivek-9','Yellow Maize','White Maize','Baby Corn','Other'],
+  'Dadar':['Black Dadar','Red Dadar','Green Dadar','Other'],
+  'Cotton':['Bt Cotton','MCU-5','LRA-5166','Suraj Cotton','Hybrid Cotton','Other'],
+  'Chana':['Desi Chana','Kabuli Chana','JG-11','Vikas','JAKI-9218','PKV-2','Other']
+};
+function loadVarieties(prefix){
+  const p=val(prefix+'Prod'),sel=$(prefix+'Var');
+  sel.innerHTML='<option value="">— Select Variety —</option>';
+  (VARIETIES[p]||[]).forEach(v=>sel.innerHTML+=`<option>${v}</option>`);
+}
+
+/* ---- KG conversion factors (mirrors backend CalcUtil) ---- */
+const KG_FACTOR={kg:1,quintal:100,ton:1000,piece:1,bag:1};
+function toKg(qty,unit){
+  const f=KG_FACTOR[(unit||'kg').toLowerCase()]||1;
+  return (parseFloat(qty)||0)*f;
+}
+
+/* ---- Validation Helpers ---- */
+function setHint(hintId,ok,msg){
+  const el=$(hintId);if(!el)return;
+  el.className='vhint '+(ok?'ok':'err');
+  el.textContent=ok?'✔ '+msg:'✖ '+msg;
+}
+function clearHint(inp,hid){if($(hid)){$(hid).textContent='';$(hid).className='vhint';}if(inp)inp.className='';}
+
+function valMob(inp,hid,optional){
+  const v=inp.value.trim();
+  if(!v){clearHint(inp,hid);return optional;}
+  const ok=/^[6-9]\d{9}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid mobile number':'Must be 10 digits, starting 6-9');
+  return ok;
+}
+function valAadhar(inp,hid){
+  const v=inp.value.trim();
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^\d{12}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid Aadhar number':'Must be exactly 12 digits');
+  return ok;
+}
+function valPin(inp,hid){
+  const v=inp.value.trim();
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^[1-9]\d{5}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid pincode':'Must be 6 digits, not starting with 0');
+  return ok;
+}
+function valBankAcc(inp,hid){
+  const v=inp.value.trim();
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^\d{9,18}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid account number':'Must be 9-18 digits, numeric only');
+  return ok;
+}
+function valIFSC(inp,hid){
+  const v=inp.value.trim().toUpperCase();inp.value=v;
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^[A-Z]{4}0[A-Z0-9]{6}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid IFSC code':'Format: 4 letters + 0 + 6 alphanumeric (e.g. SBIN0001234)');
+  return ok;
+}
+function valGST(inp,hid){
+  const v=inp.value.trim().toUpperCase();inp.value=v;
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^\d{2}[A-Z]{5}\d{4}[A-Z]{1}[A-Z\d]{1}[Z]{1}[A-Z\d]{1}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid GST number':'Invalid format (e.g. 27AABCU9603R1ZX)');
+  return ok;
+}
+function valPAN(inp,hid){
+  const v=inp.value.trim().toUpperCase();inp.value=v;
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^[A-Z]{5}\d{4}[A-Z]{1}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid PAN number':'Format: 5 letters + 4 digits + 1 letter');
+  return ok;
+}
+function valEmail(inp,hid){
+  const v=inp.value.trim();
+  if(!v){clearHint(inp,hid);return true;}
+  const ok=/^[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid email':'Invalid email format');
+  return ok;
+}
+function valVehicle(inp,hid){
+  const v=inp.value.trim().toUpperCase();inp.value=v;
+  if(!v){clearHint(inp,hid);return false;}
+  const ok=/^[A-Z0-9]{4,15}$/.test(v);
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?'Valid vehicle number':'4-15 alphanumeric characters (e.g. MH12AB1234)');
+  return ok;
+}
+function valPositiveNum(inp,hid,label){
+  const v=parseFloat(inp.value);
+  if(inp.value===''){clearHint(inp,hid);return false;}
+  const ok=!isNaN(v)&&v>0;
+  inp.className=ok?'ok':'err';
+  setHint(hid,ok,ok?`Valid ${label}`:`${label} must be greater than 0`);
+  return ok;
+}
+
+/* ---- UNIT-AWARE CALCULATIONS (Total = Quantity x Rate) ---- */
+function unitLabel(u){
+  const m={Kg:'Kg',Quintal:'Quintal',Ton:'Ton',Piece:'pc',Bag:'bag'};
+  return m[u]||u;
+}
+function calcP(){
+  const qInp=$('pQty'),rInp=$('pRate');
+  const qOk=valPositiveNum(qInp,'pQtyH','Quantity');
+  const rOk=valPositiveNum(rInp,'pRateH','Rate per unit');
+  const q=parseFloat(val('pQty'))||0,r=parseFloat(val('pRate'))||0;
+  const unit=val('pUnit');
+  if(qOk&&rOk){
+    const t=q*r;
+    $('pTotalBox').textContent='₹ '+t.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('pTotalBox').className='calc-box';
+    $('pTotalBox').dataset.raw=t.toFixed(2);
+    $('pFormula').textContent=`${q.toLocaleString('en-IN')} ${unitLabel(unit)} × ₹${r.toLocaleString('en-IN')}/${unitLabel(unit)} = ₹${t.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  }else{
+    $('pTotalBox').textContent='₹ 0.00';
+    $('pTotalBox').className='calc-box warn';
+    $('pTotalBox').dataset.raw='';
+    $('pFormula').textContent='Enter valid quantity and rate to calculate';
+  }
+}
+function calcS(){
+  const qInp=$('sQty'),rInp=$('sRate');
+  const qOk=valPositiveNum(qInp,'sQtyH','Quantity');
+  const rOk=valPositiveNum(rInp,'sRateH','Rate per unit');
+  const q=parseFloat(val('sQty'))||0,r=parseFloat(val('sRate'))||0;
+  const unit=val('sUnit');
+  let total=0;
+  if(qOk&&rOk){
+    total=q*r;
+    $('sTotalBox').textContent='₹ '+total.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('sTotalBox').className='calc-box';
+    $('sTotalBox').dataset.raw=total.toFixed(2);
+    $('sFormula').textContent=`${q.toLocaleString('en-IN')} ${unitLabel(unit)} × ₹${r.toLocaleString('en-IN')}/${unitLabel(unit)} = ₹${total.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  }else{
+    $('sTotalBox').textContent='₹ 0.00';
+    $('sTotalBox').className='calc-box warn';
+    $('sTotalBox').dataset.raw='';
+    $('sFormula').textContent='Enter valid quantity and rate to calculate';
+  }
+  const adv=parseFloat(val('sAdv'))||0;
+  const pend=Math.max(total-adv,0);
+  $('sPendBox').textContent='₹ '+pend.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('sPendBox').dataset.raw=total?pend.toFixed(2):'';
+
+  // stock check
+  checkStockAvailability();
+}
+function calcL(){
+  const nInp=$('lNW'),rInp=$('lRate');
+  const nOk=valPositiveNum(nInp,'lNWH','Number of workers');
+  const rOk=valPositiveNum(rInp,'lRateH','Rate per worker');
+  const n=parseInt(val('lNW'))||0,r=parseFloat(val('lRate'))||0;
+  let total=0;
+  if(nOk&&rOk){
+    total=n*r;
+    $('lTotalBox').textContent='₹ '+total.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('lTotalBox').className='calc-box';
+    $('lTotalBox').dataset.raw=total.toFixed(2);
+    $('lFormula').textContent=`${n} workers × ₹${r.toLocaleString('en-IN')}/worker = ₹${total.toLocaleString('en-IN',{minimumFractionDigits:2})}`;
+  }else{
+    $('lTotalBox').textContent='₹ 0.00';
+    $('lTotalBox').className='calc-box warn';
+    $('lTotalBox').dataset.raw='';
+    $('lFormula').textContent='Enter valid worker count and rate to calculate';
+  }
+  const adv=parseFloat(val('lAdv'))||0;
+  const pend=Math.max(total-adv,0);
+  $('lPendBox').textContent='₹ '+pend.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('lPendBox').dataset.raw=total?pend.toFixed(2):'';
+}
+
+/* ---- Sale stock validation ---- */
+async function onSaleProductChange(){
+  loadVarieties('s');
+  await checkStockAvailability(true);
+}
+async function checkStockAvailability(forceFetch){
+  const prod=val('sProd');
+  const hintEl=$('stockHint');
+  if(!prod){hintEl.style.display='none';availableStockKg=null;return;}
+  if(forceFetch||availableStockKg===null){
+    try{
+      const r=await api(`/stock/available/${encodeURIComponent(prod)}`);
+      availableStockKg=parseFloat(r.availableKg)||0;
+    }catch(e){availableStockKg=0;}
+  }
+  const qtyKg=toKg(val('sQty'),val('sUnit'));
+  hintEl.style.display='block';
+  if(qtyKg>availableStockKg && availableStockKg!=null){
+    hintEl.innerHTML=`<div class="alert a-err">⚠️ Insufficient stock for <b>${prod}</b>. Available: <b>${availableStockKg.toLocaleString('en-IN',{maximumFractionDigits:2})} Kg</b>, Requested: <b>${qtyKg.toLocaleString('en-IN',{maximumFractionDigits:2})} Kg</b></div>`;
+    $('sSaveBtn').disabled=true;
+  }else{
+    hintEl.innerHTML=`<div class="alert a-info">📦 Available stock for <b>${prod}</b>: <b>${availableStockKg.toLocaleString('en-IN',{maximumFractionDigits:2})} Kg</b></div>`;
+    $('sSaveBtn').disabled=false;
+  }
+}
+
+/* ---- Navigation ---- */
+function goto(s){
+  document.querySelectorAll('.sec').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(e=>e.classList.remove('on'));
+  $(s).classList.add('on');
+  document.querySelector(`[data-s="${s}"]`).classList.add('on');
+  if(window.innerWidth<=1024){$('sidebar').classList.remove('open');$('ovbg').classList.remove('on');}
+  const m={dashboard:loadDash,stock:loadStock,farmers:loadFarmers,purchases:()=>{loadPurchases();fillFarmerDrop('pFarmer')},companies:loadCompanies,sales:()=>{loadSales();fillCompanyDrop();fillTransDrop()},transport:loadTransports,labour:loadLabour,expenses:loadExpenses};
+  if(m[s])m[s]();
+}
+
+/* ---- Farmer Tabs ---- */
+function ftab(n){
+  $('ft1').classList.toggle('on',n===1);$('ft2').classList.toggle('on',n===2);
+  $('fp1').style.display=n===1?'':'none';$('fp2').style.display=n===2?'':'none';
+  if(n===2)fillFarmerDrop('fSelP');
+}
+
+/* ===== DASHBOARD ===== */
+async function loadDash(){
+  $('ddate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  $('dashStats').innerHTML='<div class="lc"><span class="spin"></span>Loading…</div>';
+  try{
+    const d=await api('/dashboard');
+    $('dashStats').innerHTML=`
+      <div class="scard g"><div class="sc-top"><div class="sci bg-g">👨‍🌾</div></div><div class="sv">${d.totalFarmers}</div><div class="sl">Farmers</div></div>
+      <div class="scard s"><div class="sc-top"><div class="sci bg-s">🛒</div></div><div class="sv">${d.totalPurchases}</div><div class="sl">Purchases</div></div>
+      <div class="scard gold"><div class="sc-top"><div class="sci bg-gold">🏢</div></div><div class="sv">${d.totalCompanies}</div><div class="sl">Companies</div></div>
+      <div class="scard b"><div class="sc-top"><div class="sci bg-b">📦</div></div><div class="sv">${d.totalSales}</div><div class="sl">Sales</div></div>
+      <div class="scard"><div class="sc-top"><div class="sci bg-s">🚛</div></div><div class="sv">${d.totalTransports}</div><div class="sl">Transports</div></div>
+      <div class="scard p"><div class="sc-top"><div class="sci bg-p">👷</div></div><div class="sv">${d.totalLabourEntries}</div><div class="sl">Labour Entries</div></div>
+      <div class="scard r"><div class="sc-top"><div class="sci bg-r">💰</div></div><div class="sv">${d.totalExpenseEntries}</div><div class="sl">Expense Entries</div></div>
+    `;
+    $('dashFinance').innerHTML=`
+      <div class="scard g"><div class="sc-top"><div class="sci bg-g">⬆️</div></div><div class="sv" style="font-size:20px">${fmt(d.totalPurchaseValue)}</div><div class="sl">Total Purchase Value</div></div>
+      <div class="scard b"><div class="sc-top"><div class="sci bg-b">⬇️</div></div><div class="sv" style="font-size:20px">${fmt(d.totalSaleValue)}</div><div class="sl">Total Sale Value</div></div>
+      <div class="scard ${d.totalProfitLoss>=0?'g':'r'}"><div class="sc-top"><div class="sci ${d.totalProfitLoss>=0?'bg-g':'bg-r'}">${d.totalProfitLoss>=0?'📈':'📉'}</div></div><div class="sv" style="font-size:20px;color:${d.totalProfitLoss>=0?'var(--g)':'var(--red)'}">${fmt(d.totalProfitLoss)}</div><div class="sl">Net Profit / Loss</div></div>
+      <div class="scard r"><div class="sc-top"><div class="sci bg-r">⏳</div></div><div class="sv" style="font-size:20px">${fmt(d.totalSalePending)}</div><div class="sl">Sale Pending</div></div>
+      <div class="scard p"><div class="sc-top"><div class="sci bg-p">👷</div></div><div class="sv" style="font-size:20px">${fmt(d.totalLabourPending)}</div><div class="sl">Labour Pending</div></div>
+      <div class="scard"><div class="sc-top"><div class="sci bg-s">💰</div></div><div class="sv" style="font-size:20px">${fmt(d.totalExpenseAmount)}</div><div class="sl">Total Expenses</div></div>
+      <div class="scard gold"><div class="sc-top"><div class="sci bg-gold">📅</div></div><div class="sv" style="font-size:20px">${fmt(d.monthlyExpenseAmount)}</div><div class="sl">This Month's Expenses</div></div>
+      <div class="scard r"><div class="sc-top"><div class="sci bg-r">⏳</div></div><div class="sv" style="font-size:20px">${fmt(d.pendingExpenseAmount)}</div><div class="sl">Pending Expenses</div></div>
+    `;
+    const[p,s]=await Promise.all([api('/purchases'),api('/sales')]);
+    const rp=[...p].reverse().slice(0,6);
+    $('dashP').innerHTML=rp.length?`<div class="tw"><table><thead><tr><th>Farmer</th><th>Product</th><th>Qty</th><th>Total</th></tr></thead><tbody>${rp.map(x=>`<tr><td>${x.farmer?.fullName||'—'}</td><td>${x.productName}</td><td>${fmtQty(x.quantity)} ${x.unit||''}</td><td class="amt">${fmt(x.totalAmount)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><div class="eico">🛒</div><p>No purchases yet</p></div>';
+    const rs=[...s].reverse().slice(0,6);
+    $('dashS').innerHTML=rs.length?`<div class="tw"><table><thead><tr><th>Company</th><th>Product</th><th>Total</th><th>P/L</th></tr></thead><tbody>${rs.map(x=>`<tr><td>${x.company?.companyName||'—'}</td><td>${x.productName}</td><td class="amt">${fmt(x.totalAmount)}</td><td class="${x.profitLoss>=0?'amt':'amtr'}">${fmt(x.profitLoss)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><div class="eico">📦</div><p>No sales yet</p></div>';
+  }catch(e){$('dashStats').innerHTML=`<div class="alert a-err">❌ Cannot connect to backend at ${API}. Make sure Spring Boot is running.</div>`;}
+}
+
+/* ===== STOCK ===== */
+async function loadStock(){
+  $('stockContent').innerHTML='<div class="lc"><span class="spin"></span>Calculating stock…</div>';
+  try{
+    const items=await api('/stock');
+    if(!items.length){$('stockContent').innerHTML='<div class="empty"><div class="eico">📈</div><h3>No Stock Data Yet</h3><p>Add purchases and sales to see stock summary</p></div>';return;}
+    let totPurchVal=0,totSaleVal=0,totEstVal=0,totPendingSale=0;
+    items.forEach(i=>{totPurchVal+=parseFloat(i.purchaseValue||0);totSaleVal+=parseFloat(i.saleValue||0);totEstVal+=parseFloat(i.estimatedStockValue||0);totPendingSale+=parseFloat(i.pendingSaleAmount||0);});
+    const html=`
+      <div class="sgrid">
+        <div class="scard g"><div class="sc-top"><div class="sci bg-g">⬆️</div></div><div class="sv" style="font-size:20px">${fmt(totPurchVal)}</div><div class="sl">Total Purchase Value</div></div>
+        <div class="scard b"><div class="sc-top"><div class="sci bg-b">⬇️</div></div><div class="sv" style="font-size:20px">${fmt(totSaleVal)}</div><div class="sl">Total Sale Value</div></div>
+        <div class="scard gold"><div class="sc-top"><div class="sci bg-gold">📦</div></div><div class="sv" style="font-size:20px">${fmt(totEstVal)}</div><div class="sl">Estimated Stock Value</div></div>
+        <div class="scard r"><div class="sc-top"><div class="sci bg-r">⏳</div></div><div class="sv" style="font-size:20px">${fmt(totPendingSale)}</div><div class="sl">Pending Sale Receivables</div></div>
+      </div>
+      <div class="section-heading">📦 Product-wise Stock</div>
+      <div class="stk-grid">
+        ${items.map(item=>{
+          const remaining=parseFloat(item.remainingQty);
+          const low=remaining<=0;
+          return `<div class="stk-card ${low?'low':''}">
+            <h4>🌾 ${item.productName} ${low?'<span class="stk-pill bg-r">OUT OF STOCK</span>':'<span class="stk-pill bg-g">IN STOCK</span>'}</h4>
+            <div class="stk-row"><span class="stk-key">Purchased</span><span class="stk-val pos">${fmtQty(item.purchasedQty)} Kg</span></div>
+            <div class="stk-row"><span class="stk-key">Sold</span><span class="stk-val">${fmtQty(item.soldQty)} Kg</span></div>
+            <div class="stk-row"><span class="stk-key">Remaining Stock</span><span class="stk-val ${remaining>0?'pos':'neg'}">${fmtQty(item.remainingQty)} Kg</span></div>
+            <div class="stk-row"><span class="stk-key">Avg Purchase Rate</span><span class="stk-val">₹ ${parseFloat(item.avgPurchaseRate).toLocaleString('en-IN',{minimumFractionDigits:2})}/Kg</span></div>
+            <div class="stk-row"><span class="stk-key">Est. Stock Value</span><span class="stk-val pos">${fmt(item.estimatedStockValue)}</span></div>
+            <div class="stk-row"><span class="stk-key">Pending Receivables</span><span class="stk-val ${item.pendingSaleAmount>0?'neg':''}">${fmt(item.pendingSaleAmount)}</span></div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    $('stockContent').innerHTML=html;
+  }catch(e){$('stockContent').innerHTML=`<div class="alert a-err">❌ Cannot load stock data: ${e.message}</div>`;}
+}
+
+/* ===== FARMERS ===== */
+async function loadFarmers(data=null){
+  try{
+    if(!data)data=await api('/farmers');
+    $('tF').innerHTML=data.length?data.map(f=>`<tr>
+      <td><span class="bdg bg-g">${f.farmerCode||'—'}</span></td>
+      <td><strong>${f.fullName}</strong></td>
+      <td>${f.mobileNumber||'—'}</td>
+      <td>${f.village||'—'}</td>
+      <td>${f.taluka||'—'}</td>
+      <td>${f.district||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${f.bankAccountNumber||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${f.ifscCode||'—'}</td>
+      <td>${f.bankName||'—'}</td>
+      <td><div class="tda">
+        <button class="btn btn-o btn-sm" onclick="editFarmer(${f.id})">✏️ Edit</button>
+        <button class="btn btn-d btn-sm" onclick="delFarmer(${f.id})">🗑️</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="10"><div class="empty"><div class="eico">👨‍🌾</div><h3>No Farmers Added Yet</h3><p>Click "Add Farmer" to get started</p></div></td></tr>`;
+  }catch(e){$('tF').innerHTML=`<tr><td colspan="10" class="lc" style="color:var(--red)">❌ Cannot connect. Ensure Spring Boot is running on port 8080.</td></tr>`;}
+}
+
+async function searchFarmers(q){
+  if(!q.trim()){loadFarmers();return;}
+  try{loadFarmers(await api(`/farmers/search?name=${encodeURIComponent(q)}`));}catch(e){}
+}
+
+function openFarmerModal(){
+  eFarmer=null;$('mFT').textContent='➕ Add New Farmer';
+  ['fFN','fMB','fAM','fAD','fPC','fBA','fIF','fBN','fBR','fNT'].forEach(i=>set(i,''));
+  ['fMBH','fAMH','fADH','fPCH','fBAH','fIFH'].forEach(h=>{if($(h)){$(h).textContent='';$(h).className='vhint';}});
+  ['fMB','fAM','fAD','fPC','fBA','fIF'].forEach(i=>{if($(i))$(i).className='';});
+  renderAddressWidget('fAddrWidget','f',{state:'Maharashtra'});
+  $('mF').classList.add('on');
+}
+
+async function editFarmer(id){
+  try{
+    const f=await api(`/farmers/${id}`);eFarmer=id;
+    $('mFT').textContent='✏️ Edit Farmer';
+    set('fFN',f.fullName);set('fMB',f.mobileNumber);set('fAM',f.alternateMobile);
+    set('fAD',f.aadharNumber);set('fPC',f.pincode);
+    set('fBA',f.bankAccountNumber);set('fIF',f.ifscCode);set('fBN',f.bankName);set('fBR',f.bankBranch);set('fNT',f.notes);
+    renderAddressWidget('fAddrWidget','f',{state:f.state||'Maharashtra',district:f.district||'',taluka:f.taluka||'',village:f.village||''});
+    $('mF').classList.add('on');
+  }catch(e){alert('Failed to load farmer');}
+}
+
+async function saveFarmer(){
+  if(!val('fFN').trim()){alert('Full name is required');return;}
+  if(!valMob($('fMB'),'fMBH',false)){alert('Valid mobile number is required');return;}
+  if(val('fAM')&&!valMob($('fAM'),'fAMH',true)){alert('Alternate mobile is invalid');return;}
+  if(val('fAD')&&!valAadhar($('fAD'),'fADH')){alert('Aadhar number is invalid');return;}
+  if(val('fPC')&&!valPin($('fPC'),'fPCH')){alert('Pincode is invalid');return;}
+  if(val('fBA')&&!valBankAcc($('fBA'),'fBAH')){alert('Bank account number is invalid');return;}
+  if(val('fIF')&&!valIFSC($('fIF'),'fIFH')){alert('IFSC code is invalid');return;}
+  if(!getAddressValue('f','state')){alert('Please select a State');return;}
+  const body={fullName:val('fFN').trim(),mobileNumber:val('fMB'),alternateMobile:val('fAM'),aadharNumber:val('fAD'),village:getAddressValue('f','village'),taluka:getAddressValue('f','taluka'),district:getAddressValue('f','district'),state:getAddressValue('f','state'),pincode:val('fPC'),bankAccountNumber:val('fBA'),ifscCode:val('fIF').toUpperCase(),bankName:val('fBN'),bankBranch:val('fBR'),notes:val('fNT')};
+  try{
+    eFarmer?await api(`/farmers/${eFarmer}`,{method:'PUT',body:JSON.stringify(body)}):await api('/farmers',{method:'POST',body:JSON.stringify(body)});
+    cm('mF');loadFarmers();showAlert('aF',eFarmer?'Farmer updated successfully!':'Farmer added successfully!');
+  }catch(e){showAlert('aF','Failed: '+e.message,'err');}
+}
+
+async function delFarmer(id){
+  if(!confirm('Delete this farmer? This cannot be undone.'))return;
+  try{await api(`/farmers/${id}`,{method:'DELETE'});loadFarmers();showAlert('aF','Farmer deleted.');}
+  catch(e){showAlert('aF','Cannot delete — farmer has associated purchase records.','err');}
+}
+
+async function fillFarmerDrop(selId){
+  try{const d=await api('/farmers');const s=$(selId);if(!s)return;const c=s.value;s.innerHTML='<option value="">— Select Farmer —</option>'+d.map(f=>`<option value="${f.id}">${f.farmerCode} - ${f.fullName}</option>`).join('');if(c)s.value=c;}catch(e){}
+}
+
+async function loadFarmerPurchHist(fid){
+  if(!fid)return;
+  try{
+    const d=await api(`/purchases/farmer/${fid}`);
+    $('tFP').innerHTML=d.length?d.map(p=>`<tr><td><strong>${p.productName}</strong></td><td>${p.variety||'—'}</td><td>${fmtQty(p.quantity)}</td><td>${p.unit||'—'}</td><td>${p.ratePerUnit?'₹'+p.ratePerUnit:'—'}</td><td class="amt">${fmt(p.totalAmount)}</td><td>${fmtD(p.purchaseDate)}</td><td>${p.qualityGrade?`<span class="bdg bg-g">${p.qualityGrade}</span>`:'—'}</td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted)">No purchases for this farmer</td></tr>`;
+  }catch(e){}
+}
+
+/* ===== PURCHASES ===== */
+async function loadPurchases(){
+  try{
+    const data=await api('/purchases');
+    $('tP').innerHTML=data.length?data.map(p=>`<tr>
+      <td><span class="bdg bg-s">${p.receiptNumber||'—'}</span></td>
+      <td>${p.farmer?.fullName||'—'}</td>
+      <td><strong>${p.productName}</strong></td>
+      <td>${p.variety||'—'}</td>
+      <td style="font-weight:600">${fmtQty(p.quantity)}</td>
+      <td>${p.unit||'—'}</td>
+      <td style="font-weight:600">₹ ${p.ratePerUnit!=null?parseFloat(p.ratePerUnit).toLocaleString('en-IN',{minimumFractionDigits:2}):'—'}</td>
+      <td class="amt">${fmt(p.totalAmount)}</td>
+      <td>${fmtD(p.purchaseDate)}</td>
+      <td>${p.qualityGrade?`<span class="bdg bg-g">${p.qualityGrade}</span>`:'—'}</td>
+      <td><button class="btn btn-d btn-sm" onclick="delPurch(${p.id})">🗑️</button></td>
+    </tr>`).join(''):`<tr><td colspan="11"><div class="empty"><div class="eico">🛒</div><h3>No Purchases Yet</h3><p>Click "Add Purchase" to record one</p></div></td></tr>`;
+  }catch(e){$('tP').innerHTML=`<tr><td colspan="11" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+function openPurchModal(){
+  ['pBags','pVeh','pRec','pNT','pQty','pRate'].forEach(i=>set(i,''));
+  set('pFarmer','');set('pProd','');set('pVar','');set('pCat','');set('pGr','');set('pUnit','Kg');
+  $('pVar').innerHTML='<option value="">— Select Product First —</option>';
+  $('pTotalBox').textContent='₹ 0.00';$('pTotalBox').className='calc-box warn';$('pTotalBox').dataset.raw='';
+  $('pFormula').textContent='';
+  ['pQtyH','pRateH'].forEach(h=>{$(h).textContent='';$(h).className='vhint';});
+  set('pDate',new Date().toISOString().split('T')[0]);
+  fillFarmerDrop('pFarmer');
+  $('mP').classList.add('on');
+}
+
+async function savePurch(){
+  if(!val('pFarmer')){alert('Please select a farmer');return;}
+  if(!val('pProd')){alert('Please select a product');return;}
+  const qOk=valPositiveNum($('pQty'),'pQtyH','Quantity');
+  const rOk=valPositiveNum($('pRate'),'pRateH','Rate per unit');
+  if(!qOk||!rOk){alert('Please enter valid quantity and rate (must be greater than 0)');return;}
+  const q=parseFloat(val('pQty')),r=parseFloat(val('pRate'));
+  const total=parseFloat((q*r).toFixed(2));
+  const bags=val('pBags')?parseInt(val('pBags')):null;
+  if(bags!=null&&bags<0){alert('Bag count cannot be negative');return;}
+  const body={farmer:{id:parseInt(val('pFarmer'))},productName:val('pProd'),variety:val('pVar'),productCategory:val('pCat'),quantity:q,unit:val('pUnit'),ratePerUnit:r,totalAmount:total,qualityGrade:val('pGr'),purchaseDate:val('pDate')||null,bagCount:bags,vehicleNumber:val('pVeh'),receiptNumber:val('pRec'),notes:val('pNT')};
+  try{
+    await api('/purchases',{method:'POST',body:JSON.stringify(body)});
+    cm('mP');loadPurchases();showAlert('aP',`Purchase recorded! ${fmtQty(q)} ${unitLabel(val('pUnit'))} × ₹${r} = Total ${fmt(total)}`);
+  }catch(e){showAlert('aP','Failed: '+e.message,'err');}
+}
+
+async function delPurch(id){
+  if(!confirm('Delete this purchase record?'))return;
+  try{await api(`/purchases/${id}`,{method:'DELETE'});loadPurchases();showAlert('aP','Purchase deleted.');}
+  catch(e){showAlert('aP','Failed to delete: '+e.message,'err');}
+}
+
+/* ===== COMPANIES ===== */
+async function loadCompanies(data=null){
+  try{
+    if(!data)data=await api('/companies');
+    $('tC').innerHTML=data.length?data.map(c=>`<tr>
+      <td><span class="bdg bg-gold">${c.companyCode||'—'}</span></td>
+      <td><strong>${c.companyName}</strong></td>
+      <td>${c.contactPersonName||'—'}</td>
+      <td>${c.mobileNumber||'—'}</td>
+      <td>${c.city||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${c.gstNumber||'—'}</td>
+      <td>${c.companyType?`<span class="bdg bg-gr">${c.companyType}</span>`:'—'}</td>
+      <td><div class="tda">
+        <button class="btn btn-o btn-sm" onclick="editCompany(${c.id})">✏️ Edit</button>
+        <button class="btn btn-d btn-sm" onclick="delCompany(${c.id})">🗑️</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="8"><div class="empty"><div class="eico">🏢</div><h3>No Companies Yet</h3><p>Click "Add Company" to register a buyer</p></div></td></tr>`;
+  }catch(e){$('tC').innerHTML=`<tr><td colspan="8" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+async function searchCompanies(q){if(!q.trim()){loadCompanies();return;}try{loadCompanies(await api(`/companies/search?name=${encodeURIComponent(q)}`));}catch(e){}}
+
+function openCompanyModal(){
+  eCompany=null;$('mCT').textContent='🏢 Add New Company';
+  ['cN','cCP','cM','cAM','cE','cA','cCT','cP','cG','cPN','cBA','cIF','cBN','cNT'].forEach(i=>set(i,''));
+  ['cMH','cAMH','cEH','cPH','cGH','cPNH','cBAH','cIFH'].forEach(h=>{if($(h)){$(h).textContent='';$(h).className='vhint';}});
+  ['cM','cAM','cE','cP','cG','cPN','cBA','cIF'].forEach(i=>{if($(i))$(i).className='';});
+  set('cT','');
+  renderAddressWidgetShort('cAddrWidget','c',{state:'Maharashtra'});
+  $('mC').classList.add('on');
+}
+
+async function editCompany(id){
+  try{
+    const c=await api(`/companies/${id}`);eCompany=id;$('mCT').textContent='✏️ Edit Company';
+    set('cN',c.companyName);set('cT',c.companyType);set('cCP',c.contactPersonName);set('cM',c.mobileNumber);set('cAM',c.alternateMobile);set('cE',c.email);set('cA',c.address);set('cCT',c.city);set('cP',c.pincode);set('cG',c.gstNumber);set('cPN',c.panNumber);set('cBA',c.bankAccountNumber);set('cIF',c.ifscCode);set('cBN',c.bankName);set('cNT',c.notes);
+    renderAddressWidgetShort('cAddrWidget','c',{state:c.state||'Maharashtra',district:c.district||''});
+    $('mC').classList.add('on');
+  }catch(e){alert('Failed to load');}
+}
+
+async function saveCompany(){
+  if(!val('cN').trim()){alert('Company name is required');return;}
+  if(val('cM')&&!valMob($('cM'),'cMH',true)){alert('Mobile number is invalid');return;}
+  if(val('cAM')&&!valMob($('cAM'),'cAMH',true)){alert('Alternate mobile is invalid');return;}
+  if(val('cE')&&!valEmail($('cE'),'cEH')){alert('Email is invalid');return;}
+  if(val('cP')&&!valPin($('cP'),'cPH')){alert('Pincode is invalid');return;}
+  if(val('cG')&&!valGST($('cG'),'cGH')){alert('GST number is invalid');return;}
+  if(val('cPN')&&!valPAN($('cPN'),'cPNH')){alert('PAN number is invalid');return;}
+  if(val('cBA')&&!valBankAcc($('cBA'),'cBAH')){alert('Bank account number is invalid');return;}
+  if(val('cIF')&&!valIFSC($('cIF'),'cIFH')){alert('IFSC code is invalid');return;}
+  if(!getAddressValue('c','state')){alert('Please select a State');return;}
+  const body={companyName:val('cN').trim(),companyType:val('cT'),contactPersonName:val('cCP'),mobileNumber:val('cM'),alternateMobile:val('cAM'),email:val('cE'),address:val('cA'),city:val('cCT'),state:getAddressValue('c','state'),district:getAddressValue('c','district'),pincode:val('cP'),gstNumber:val('cG').toUpperCase(),panNumber:val('cPN').toUpperCase(),bankAccountNumber:val('cBA'),ifscCode:val('cIF').toUpperCase(),bankName:val('cBN'),notes:val('cNT')};
+  try{
+    eCompany?await api(`/companies/${eCompany}`,{method:'PUT',body:JSON.stringify(body)}):await api('/companies',{method:'POST',body:JSON.stringify(body)});
+    cm('mC');loadCompanies();showAlert('aC',eCompany?'Company updated!':'Company added successfully!');
+  }catch(e){showAlert('aC','Failed: '+e.message,'err');}
+}
+
+async function delCompany(id){
+  if(!confirm('Delete this company?'))return;
+  try{await api(`/companies/${id}`,{method:'DELETE'});loadCompanies();showAlert('aC','Company deleted.');}
+  catch(e){showAlert('aC','Cannot delete — company may have sale records.','err');}
+}
+
+async function fillCompanyDrop(){
+  try{const d=await api('/companies');$('sComp').innerHTML='<option value="">— Select Company —</option>'+d.map(c=>`<option value="${c.id}">${c.companyCode} - ${c.companyName}</option>`).join('');}catch(e){}
+}
+
+/* ===== SALES ===== */
+async function loadSales(){
+  try{
+    const data=await api('/sales');
+    $('tS').innerHTML=data.length?data.map(s=>`<tr>
+      <td><span class="bdg bg-s">${s.invoiceNumber||'—'}</span></td>
+      <td><strong>${s.company?.companyName||'—'}</strong></td>
+      <td><strong>${s.productName}</strong>${s.variety?` <small style="color:var(--muted)">(${s.variety})</small>`:''}</td>
+      <td style="font-weight:600">${fmtQty(s.quantity)} ${s.unit||''}</td>
+      <td>₹ ${s.ratePerUnit!=null?parseFloat(s.ratePerUnit).toLocaleString('en-IN',{minimumFractionDigits:2}):'—'}</td>
+      <td class="amt">${fmt(s.totalAmount)}</td>
+      <td class="amtb">${fmt(s.advancePaid)}</td>
+      <td class="${s.pendingAmount>0?'amtr':'amt'}">${fmt(s.pendingAmount)}</td>
+      <td class="${s.profitLoss>=0?'amt':'amtr'}">${fmt(s.profitLoss)}</td>
+      <td>${s.transport?`<span class="bdg bg-b">🚛 ${s.transport.vehicleNumber}</span>`:'<span class="bdg bg-gr">None</span>'}</td>
+      <td>${fmtD(s.saleDate)}</td>
+      <td>${s.paymentStatus?`<span class="bdg ${s.paymentStatus==='Paid'?'bg-g':s.paymentStatus==='Pending'?'bg-r':s.paymentStatus==='Advance Paid'?'bg-b':'bg-gold'}">${s.paymentStatus}</span>`:'—'}</td>
+      <td><button class="btn btn-d btn-sm" onclick="delSale(${s.id})">🗑️</button></td>
+    </tr>`).join(''):`<tr><td colspan="13"><div class="empty"><div class="eico">📦</div><h3>No Sales Yet</h3><p>Click "Add Sale" to record one</p></div></td></tr>`;
+  }catch(e){$('tS').innerHTML=`<tr><td colspan="13" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+function openSaleModal(){
+  ['sBags','sNT','sQty','sRate','sAdv'].forEach(i=>set(i,''));
+  set('sComp','');set('sProd','');set('sVar','');set('sCat','');set('sGr','');set('sPay','');set('sUnit','Kg');
+  set('sTrans','');set('lookV','');$('lookRes').innerHTML='';
+  $('sVar').innerHTML='<option value="">— Select Product First —</option>';
+  $('sTotalBox').textContent='₹ 0.00';$('sTotalBox').className='calc-box warn';$('sTotalBox').dataset.raw='';
+  $('sPendBox').textContent='₹ 0.00';$('sPendBox').dataset.raw='';
+  $('sFormula').textContent='';
+  $('stockHint').style.display='none';
+  ['sQtyH','sRateH'].forEach(h=>{$(h).textContent='';$(h).className='vhint';});
+  $('sSaveBtn').disabled=false;
+  availableStockKg=null;
+  set('sDate',new Date().toISOString().split('T')[0]);
+  $('mS').classList.add('on');
+}
+
+async function lookupTransport(){
+  const vn=val('lookV').trim().toUpperCase();
+  if(!vn){alert('Enter vehicle number');return;}
+  $('lookRes').innerHTML='🔍 Searching…';
+  try{
+    const t=await api(`/transports/vehicle/${encodeURIComponent(vn)}`);
+    $('sTrans').value=t.id;
+    $('lookRes').innerHTML=`<div class="lfound">✅ <strong>Found!</strong> 🚛 ${t.vehicleNumber} ${t.transportName?'| '+t.transportName:''} | Owner: <strong>${t.ownerName}</strong> | Driver: ${t.driverName||'—'}</div>`;
+  }catch(e){
+    $('lookRes').innerHTML=`<div class="lmiss">⚠️ Vehicle <strong>${vn}</strong> not found. Please add it in the Transport section first.</div>`;
+    set('sTrans','');
+  }
+}
+
+async function fillTransDrop(){
+  try{const d=await api('/transports');$('sTrans').innerHTML='<option value="">— No Transport / Select —</option>'+d.map(t=>`<option value="${t.id}">${t.vehicleNumber} — ${t.ownerName}${t.transportName?' ('+t.transportName+')':''}</option>`).join('');}catch(e){}
+}
+
+async function saveSale(){
+  if(!val('sComp')){alert('Please select a company');return;}
+  if(!val('sProd')){alert('Please select a product');return;}
+  const qOk=valPositiveNum($('sQty'),'sQtyH','Quantity');
+  const rOk=valPositiveNum($('sRate'),'sRateH','Rate per unit');
+  if(!qOk||!rOk){alert('Please enter valid quantity and rate (must be greater than 0)');return;}
+  const q=parseFloat(val('sQty')),r=parseFloat(val('sRate'));
+  const total=parseFloat((q*r).toFixed(2));
+  const adv=parseFloat(val('sAdv'))||0;
+  if(adv<0){alert('Advance paid cannot be negative');return;}
+  if(adv>total){if(!confirm('Advance paid is greater than total amount. Continue anyway?'))return;}
+  const pend=parseFloat(Math.max(total-adv,0).toFixed(2));
+  const bags=val('sBags')?parseInt(val('sBags')):null;
+  const tid=val('sTrans');
+  const body={company:{id:parseInt(val('sComp'))},transport:tid?{id:parseInt(tid)}:null,productName:val('sProd'),variety:val('sVar'),productCategory:val('sCat'),quantity:q,unit:val('sUnit'),ratePerUnit:r,totalAmount:total,advancePaid:adv,pendingAmount:pend,qualityGrade:val('sGr'),saleDate:val('sDate')||null,bagCount:bags,paymentStatus:val('sPay'),notes:val('sNT')};
+  try{
+    await api('/sales',{method:'POST',body:JSON.stringify(body)});
+    cm('mS');loadSales();loadStock();showAlert('aS',`Sale saved! Total: ${fmt(total)} | Advance: ${fmt(adv)} | Pending: ${fmt(pend)}`);
+  }catch(e){showAlert('aS','Failed: '+e.message,'err');}
+}
+
+async function delSale(id){
+  if(!confirm('Delete this sale record?'))return;
+  try{await api(`/sales/${id}`,{method:'DELETE'});loadSales();loadStock();showAlert('aS','Sale deleted.');}
+  catch(e){showAlert('aS','Failed: '+e.message,'err');}
+}
+
+/* ===== TRANSPORT ===== */
+async function loadTransports(data=null){
+  try{
+    if(!data)data=await api('/transports');
+    $('tTR').innerHTML=data.length?data.map(t=>`<tr>
+      <td><strong>${t.transportName||'—'}</strong></td>
+      <td><strong style="color:var(--g)">${t.vehicleNumber}</strong></td>
+      <td>${t.vehicleType?`<span class="bdg bg-gr">${t.vehicleType}</span>`:'—'}</td>
+      <td>${t.ownerName}</td>
+      <td>${t.mobileNumber||'—'}</td>
+      <td>${t.driverName||'—'}</td>
+      <td>${t.driverMobile||'—'}</td>
+      <td>${t.vehicleCapacity||'—'}</td>
+      <td><div class="tda">
+        <button class="btn btn-o btn-sm" onclick="editTransport(${t.id})">✏️ Edit</button>
+        <button class="btn btn-d btn-sm" onclick="delTransport(${t.id})">🗑️</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="9"><div class="empty"><div class="eico">🚛</div><h3>No Transports Yet</h3></div></td></tr>`;
+  }catch(e){$('tTR').innerHTML=`<tr><td colspan="9" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+async function searchTransports(q){if(!q.trim()){loadTransports();return;}try{loadTransports(await api(`/transports/search?query=${encodeURIComponent(q)}`));}catch(e){}}
+
+function openTransModal(){
+  eTransport=null;$('mTT').textContent='🚛 Add Transport';
+  ['tTN','tVN','tCap','tRC','tIN','tON','tOM','tAM','tAddr','tCity','tDN','tDM','tDL','tNT'].forEach(i=>set(i,''));
+  ['tVNH','tOMH','tDMH'].forEach(h=>{if($(h)){$(h).textContent='';$(h).className='vhint';}});
+  ['tVN','tOM','tDM'].forEach(i=>{if($(i))$(i).className='';});
+  set('tVT','');set('tState','Maharashtra');
+  $('mT').classList.add('on');
+}
+
+async function editTransport(id){
+  try{
+    const t=await api(`/transports/${id}`);eTransport=id;$('mTT').textContent='✏️ Edit Transport';
+    set('tTN',t.transportName);set('tVN',t.vehicleNumber);set('tVT',t.vehicleType);set('tCap',t.vehicleCapacity);set('tRC',t.rcNumber);set('tIN',t.insuranceNumber);set('tON',t.ownerName);set('tOM',t.mobileNumber);set('tAM',t.alternateMobile);set('tAddr',t.address);set('tCity',t.city);set('tState',t.state||'Maharashtra');set('tDN',t.driverName);set('tDM',t.driverMobile);set('tDL',t.driverLicenseNumber);set('tNT',t.notes);
+    $('mT').classList.add('on');
+  }catch(e){alert('Failed to load');}
+}
+
+async function saveTransport(){
+  if(!val('tON').trim()){alert('Owner name is required');return;}
+  if(!valVehicle($('tVN'),'tVNH')){alert('Valid vehicle number is required (e.g. MH12AB1234)');return;}
+  if(val('tOM')&&!valMob($('tOM'),'tOMH',true)){alert('Owner mobile is invalid');return;}
+  if(val('tDM')&&!valMob($('tDM'),'tDMH',true)){alert('Driver mobile is invalid');return;}
+  const body={transportName:val('tTN'),vehicleNumber:val('tVN').toUpperCase(),vehicleType:val('tVT'),vehicleCapacity:val('tCap'),rcNumber:val('tRC'),insuranceNumber:val('tIN'),ownerName:val('tON').trim(),mobileNumber:val('tOM'),alternateMobile:val('tAM'),address:val('tAddr'),city:val('tCity'),state:val('tState'),driverName:val('tDN'),driverMobile:val('tDM'),driverLicenseNumber:val('tDL').toUpperCase(),notes:val('tNT')};
+  try{
+    eTransport?await api(`/transports/${eTransport}`,{method:'PUT',body:JSON.stringify(body)}):await api('/transports/upsert',{method:'POST',body:JSON.stringify(body)});
+    cm('mT');loadTransports();showAlert('aTR',eTransport?'Transport updated!':'Transport saved successfully!');
+  }catch(e){showAlert('aTR','Failed: '+e.message,'err');}
+}
+
+async function delTransport(id){
+  if(!confirm('Delete this transport record?'))return;
+  try{await api(`/transports/${id}`,{method:'DELETE'});loadTransports();showAlert('aTR','Transport deleted.');}
+  catch(e){showAlert('aTR','Cannot delete — transport may be assigned to sales.','err');}
+}
+
+/* ===== LABOUR ===== */
+async function loadLabour(){
+  try{
+    const data=await api('/labour');
+    $('tL').innerHTML=data.length?data.map(l=>`<tr>
+      <td><strong>${l.labourName}</strong></td>
+      <td>${l.workType||'—'}</td>
+      <td>${l.productName||'—'}</td>
+      <td>${fmtD(l.workDate)}</td>
+      <td style="font-weight:600;text-align:center">${l.numberOfWorkers||'—'}</td>
+      <td>₹ ${l.ratePerWorker!=null?parseFloat(l.ratePerWorker).toLocaleString('en-IN',{minimumFractionDigits:2}):'—'}</td>
+      <td class="amt">${fmt(l.totalAmount)}</td>
+      <td class="amtb">${fmt(l.advancePaid)}</td>
+      <td class="${l.pendingAmount>0?'amtr':'amt'}">${fmt(l.pendingAmount)}</td>
+      <td>${l.paymentStatus?`<span class="bdg ${l.paymentStatus==='Paid'?'bg-g':l.paymentStatus==='Pending'?'bg-r':'bg-gold'}">${l.paymentStatus}</span>`:'—'}</td>
+      <td><div class="tda">
+        <button class="btn btn-o btn-sm" onclick="editLabour(${l.id})">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="delLabour(${l.id})">🗑️</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="11"><div class="empty"><div class="eico">👷</div><h3>No Labour Entries</h3><p>Click "Add Labour Entry" to record daily wages</p></div></td></tr>`;
+  }catch(e){$('tL').innerHTML=`<tr><td colspan="11" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+function openLabourModal(){
+  eLabour=null;$('mLT').textContent='👷 Add Labour Entry';
+  ['lN','lNW','lRate','lAdv','lNT'].forEach(i=>set(i,''));
+  set('lWT','');set('lProd','');set('lPay','');
+  $('lTotalBox').textContent='₹ 0.00';$('lTotalBox').className='calc-box warn';$('lTotalBox').dataset.raw='';
+  $('lPendBox').textContent='₹ 0.00';$('lPendBox').dataset.raw='';
+  $('lFormula').textContent='';
+  ['lNWH','lRateH'].forEach(h=>{$(h).textContent='';$(h).className='vhint';});
+  set('lDate',new Date().toISOString().split('T')[0]);
+  $('mL').classList.add('on');
+}
+
+async function editLabour(id){
+  try{
+    const l=await api(`/labour/${id}`);eLabour=id;$('mLT').textContent='✏️ Edit Labour';
+    set('lN',l.labourName);set('lWT',l.workType);set('lProd',l.productName);set('lDate',l.workDate);set('lNW',l.numberOfWorkers);set('lRate',l.ratePerWorker);set('lPay',l.paymentStatus);set('lNT',l.notes);
+    set('lAdv',l.advancePaid);
+    $('mL').classList.add('on');
+    setTimeout(calcL,50);
+  }catch(e){alert('Failed');}
+}
+
+async function saveLabour(){
+  if(!val('lN').trim()){alert('Labour name is required');return;}
+  const nOk=valPositiveNum($('lNW'),'lNWH','Number of workers');
+  const rOk=valPositiveNum($('lRate'),'lRateH','Rate per worker');
+  if(!nOk||!rOk){alert('Please enter valid worker count and rate (must be greater than 0)');return;}
+  const n=parseInt(val('lNW')),r=parseFloat(val('lRate'));
+  const total=parseFloat((n*r).toFixed(2));
+  const adv=parseFloat(val('lAdv'))||0;
+  if(adv<0){alert('Advance paid cannot be negative');return;}
+  const pend=parseFloat(Math.max(total-adv,0).toFixed(2));
+  const body={labourName:val('lN').trim(),workType:val('lWT'),productName:val('lProd'),workDate:val('lDate')||null,numberOfWorkers:n,ratePerWorker:r,totalAmount:total,advancePaid:adv,pendingAmount:pend,paymentStatus:val('lPay')};
+  body.notes=val('lNT');
+  try{
+    eLabour?await api(`/labour/${eLabour}`,{method:'PUT',body:JSON.stringify(body)}):await api('/labour',{method:'POST',body:JSON.stringify(body)});
+    cm('mL');loadLabour();showAlert('aL',`Labour entry saved! ${n} workers × ₹${r} = Total ${fmt(total)} | Pending: ${fmt(pend)}`);
+  }catch(e){showAlert('aL','Failed: '+e.message,'err');}
+}
+
+async function delLabour(id){
+  if(!confirm('Delete this labour entry?'))return;
+  try{await api(`/labour/${id}`,{method:'DELETE'});loadLabour();showAlert('aL','Entry deleted.');}
+  catch(e){showAlert('aL','Failed: '+e.message,'err');}
+}
+
+/* ===== EXPENSES ===== */
+async function loadExpenses(){
+  try{
+    const data=await api('/expenses');
+    // stats
+    let total=0,paid=0,pending=0;
+    const now=new Date();let monthly=0;
+    data.forEach(e=>{
+      const amt=parseFloat(e.amount||0);
+      total+=amt;
+      if(e.paymentStatus==='Paid')paid+=amt; else pending+=amt;
+      if(e.expenseDate){const d=new Date(e.expenseDate);if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())monthly+=amt;}
+    });
+    $('expStats').innerHTML=`
+      <div class="scard r"><div class="sc-top"><div class="sci bg-r">💰</div></div><div class="sv" style="font-size:20px">${fmt(total)}</div><div class="sl">Total Expenses</div></div>
+      <div class="scard gold"><div class="sc-top"><div class="sci bg-gold">📅</div></div><div class="sv" style="font-size:20px">${fmt(monthly)}</div><div class="sl">This Month</div></div>
+      <div class="scard g"><div class="sc-top"><div class="sci bg-g">✅</div></div><div class="sv" style="font-size:20px">${fmt(paid)}</div><div class="sl">Paid Expenses</div></div>
+      <div class="scard b"><div class="sc-top"><div class="sci bg-b">⏳</div></div><div class="sv" style="font-size:20px">${fmt(pending)}</div><div class="sl">Pending Expenses</div></div>
+    `;
+    $('tE').innerHTML=data.length?data.map(e=>`<tr>
+      <td><strong>${e.expenseName}</strong></td>
+      <td><span class="bdg ${e.expenseType==='Labour Expense'?'bg-p':e.expenseType==='Administration Expense'?'bg-b':e.expenseType==='Transport Expense'?'bg-gold':e.expenseType==='Sundry Expense'?'bg-gr':'bg-r'}">${e.expenseType}</span></td>
+      <td class="amtr">${fmt(e.amount)}</td>
+      <td>${fmtD(e.expenseDate)}</td>
+      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${e.description||''}">${e.description||'—'}</td>
+      <td>${e.paidTo||'—'}</td>
+      <td>${e.paymentMode||'—'}</td>
+      <td>${e.paymentStatus?`<span class="bdg ${e.paymentStatus==='Paid'?'bg-g':e.paymentStatus==='Pending'?'bg-r':'bg-gold'}">${e.paymentStatus}</span>`:'—'}</td>
+      <td><div class="tda">
+        <button class="btn btn-o btn-sm" onclick="editExpense(${e.id})">✏️</button>
+        <button class="btn btn-d btn-sm" onclick="delExpense(${e.id})">🗑️</button>
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="9"><div class="empty"><div class="eico">💰</div><h3>No Expenses Recorded</h3><p>Click "Add Expense" to track admin/sundry/labour costs</p></div></td></tr>`;
+  }catch(e){$('tE').innerHTML=`<tr><td colspan="9" class="lc" style="color:var(--red)">❌ Cannot load</td></tr>`;}
+}
+
+function openExpModal(){
+  eExpense=null;$('mET').textContent='💰 Add Expense';
+  ['eN','eD','eAmt','ePT','eRef','eNT'].forEach(i=>set(i,''));
+  set('eT','');set('ePM','');set('ePS','');
+  $('eAmtH').textContent='';$('eAmtH').className='vhint';$('eAmt').className='';
+  set('eDate',new Date().toISOString().split('T')[0]);
+  $('mE').classList.add('on');
+}
+
+async function editExpense(id){
+  try{
+    const e=await api(`/expenses/${id}`);eExpense=id;$('mET').textContent='✏️ Edit Expense';
+    set('eN',e.expenseName);set('eT',e.expenseType);set('eD',e.description);set('eAmt',e.amount);set('eDate',e.expenseDate);set('ePS',e.paymentStatus);set('ePT',e.paidTo);set('ePM',e.paymentMode);set('eRef',e.referenceNumber);set('eNT',e.notes);
+    $('mE').classList.add('on');
+  }catch(e){alert('Failed');}
+}
+
+async function saveExpense(){
+  if(!val('eN').trim()){alert('Expense name is required');return;}
+  if(!val('eT')){alert('Please select an expense type');return;}
+  if(!valPositiveNum($('eAmt'),'eAmtH','Amount')){alert('Please enter a valid amount greater than 0');return;}
+  if(!val('eDate')){alert('Expense date is required');return;}
+  if(!val('ePS')){alert('Please select a payment status');return;}
+  const body={expenseName:val('eN').trim(),expenseType:val('eT'),amount:parseFloat(val('eAmt')),expenseDate:val('eDate'),description:val('eD'),paymentStatus:val('ePS'),paidTo:val('ePT'),paymentMode:val('ePM'),referenceNumber:val('eRef'),notes:val('eNT')};
+  try{
+    eExpense?await api(`/expenses/${eExpense}`,{method:'PUT',body:JSON.stringify(body)}):await api('/expenses',{method:'POST',body:JSON.stringify(body)});
+    cm('mE');loadExpenses();showAlert('aE',eExpense?'Expense updated!':'Expense recorded!');
+  }catch(e){showAlert('aE','Failed: '+e.message,'err');}
+}
+
+async function delExpense(id){
+  if(!confirm('Delete this expense?'))return;
+  try{await api(`/expenses/${id}`,{method:'DELETE'});loadExpenses();showAlert('aE','Expense deleted.');}
+  catch(e){showAlert('aE','Failed: '+e.message,'err');}
+}
+
+/* ===== MODAL UTILS ===== */
+function cm(id){$(id).classList.remove('on');}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));});
+
+/* ===== INIT ===== */
+loadDash();
+</script>
+</body>
+</html>
